@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="csslang/mat.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div class="container">
+  <header>
+    <h1>Browser <span>Storage</span> App</h1>
+    <p>Cookie · localStorage · sessionStorage</p>
+  </header>
+    <div class="grid">
+
+    <!-- ===== CARD 1: Cookie Login ===== -->
+    <div class="card">
+      <div class="storage-badge"><span class="dot"></span>Cookie</div>
+      <div class="card-tag">Authentication</div>
+      <h2>Login Session</h2>
+      <p class="desc">Your login is saved in a Cookie and remembered for 1 hour.</p>
+
+      <div id="login-form">
+        <div class="form-group">
+          <input type="text" id="username-input" placeholder="Enter your name..." maxlength="30" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="login()">Login</button>
+        </div>
+      </div>
+
+      <div class="welcome-box" id="welcome-box">
+        <div class="avatar" id="avatar-letter">A</div>
+        <div class="welcome-text">
+          <strong id="welcome-name">Welcome!</strong>
+          <span>🍪 Saved in Cookie</span>
+        </div>
+      </div>
+
+      <div id="logout-btn-wrap" style="display:none; margin-top:14px;">
+        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- ===== CARD 2: Dark Mode ===== -->
+    <div class="card">
+      <div class="storage-badge"><span class="dot"></span>localStorage</div>
+      <div class="card-tag">Appearance</div>
+      <h2>Dark Mode</h2>
+      <p class="desc">Your theme preference is saved in localStorage — it persists after closing the browser.</p>
+
+      <div class="toggle-row">
+        <span class="toggle-label" id="theme-toggle-label">Light Mode</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dark-toggle" onchange="toggleDark()" />
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+
+      <div class="theme-icon" id="theme-icon">☀️</div>
+      <div class="theme-status" id="theme-status">Currently: Light Mode</div>
+    </div>
+
+    <!-- ===== CARD 3: Session Counter ===== -->
+    <div class="card">
+      <div class="storage-badge"><span class="dot"></span>sessionStorage</div>
+      <div class="card-tag">Analytics</div>
+      <h2>Visit Counter</h2>
+      <p class="desc">Counts your page visits this session. Resets when you close the tab.</p>
+
+      <div class="counter-display">
+        <div class="counter-number" id="counter">0</div>
+        <div class="counter-label">visits this session</div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    
+</body>
+</html>
